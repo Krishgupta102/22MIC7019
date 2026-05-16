@@ -1,0 +1,187 @@
+/**
+ * utils/seedData.ts — In-memory seed data for the notification repository.
+ *
+ * Provides realistic mock notifications across all three types (Placement,
+ * Result, Event) with varied timestamps to demonstrate the priority scoring
+ * algorithm and recency decay working correctly.
+ */
+
+import { v4 as uuidv4 } from 'uuid';
+import { Notification, NotificationType } from '../types';
+
+function hoursAgo(hours: number): string {
+  return new Date(Date.now() - hours * 60 * 60 * 1000).toISOString();
+}
+
+export const seedNotifications: Notification[] = [
+  // ── Placement (highest weight = 10) ──
+  {
+    id: uuidv4(),
+    studentId: 1042,
+    type: NotificationType.Placement,
+    title: 'Interview Scheduled: Google — Software Engineer',
+    body: 'Your interview has been scheduled for May 20th at 10:00 AM IST. Please review the preparation guide attached.',
+    isRead: false,
+    createdAt: hoursAgo(2),
+    updatedAt: hoursAgo(2),
+    metadata: { companyName: 'Google', role: 'Software Engineer', interviewDate: '2026-05-20T10:00:00Z' },
+  },
+  {
+    id: uuidv4(),
+    studentId: 1042,
+    type: NotificationType.Placement,
+    title: 'Offer Letter Received: Microsoft — SDE II',
+    body: 'Congratulations! Microsoft has extended an offer letter for the SDE II position. Respond by May 25th.',
+    isRead: false,
+    createdAt: hoursAgo(5),
+    updatedAt: hoursAgo(5),
+    metadata: { companyName: 'Microsoft', role: 'SDE II', deadline: '2026-05-25' },
+  },
+  {
+    id: uuidv4(),
+    studentId: 1042,
+    type: NotificationType.Placement,
+    title: 'Shortlisted: Amazon — Backend Engineer',
+    body: 'You have been shortlisted for the Backend Engineer role at Amazon. HR will contact you within 3 business days.',
+    isRead: true,
+    createdAt: hoursAgo(36),
+    updatedAt: hoursAgo(30),
+    metadata: { companyName: 'Amazon', role: 'Backend Engineer' },
+  },
+  {
+    id: uuidv4(),
+    studentId: 1042,
+    type: NotificationType.Placement,
+    title: 'New Drive: Infosys — Systems Engineer',
+    body: 'Infosys campus drive is scheduled for May 28th. Register before May 22nd to secure your slot.',
+    isRead: false,
+    createdAt: hoursAgo(10),
+    updatedAt: hoursAgo(10),
+    metadata: { companyName: 'Infosys', role: 'Systems Engineer', driveDate: '2026-05-28' },
+  },
+  {
+    id: uuidv4(),
+    studentId: 1042,
+    type: NotificationType.Placement,
+    title: 'Resume Shortlisted: Flipkart — Data Engineer',
+    body: 'Your resume has been shortlisted by Flipkart for the Data Engineer position. Online assessment link shared.',
+    isRead: false,
+    createdAt: hoursAgo(72),
+    updatedAt: hoursAgo(72),
+    metadata: { companyName: 'Flipkart', role: 'Data Engineer' },
+  },
+
+  // ── Result (weight = 6) ──
+  {
+    id: uuidv4(),
+    studentId: 1042,
+    type: NotificationType.Result,
+    title: 'Semester 6 Results Declared',
+    body: 'Your Semester 6 results have been declared. SGPA: 9.2 / 10. View your detailed marksheet on the portal.',
+    isRead: false,
+    createdAt: hoursAgo(1),
+    updatedAt: hoursAgo(1),
+    metadata: { semester: 6, sgpa: 9.2 },
+  },
+  {
+    id: uuidv4(),
+    studentId: 1042,
+    type: NotificationType.Result,
+    title: 'Internal Assessment Marks Updated',
+    body: 'Your internal assessment marks for CS301 — Distributed Systems have been updated. Score: 47/50.',
+    isRead: true,
+    createdAt: hoursAgo(48),
+    updatedAt: hoursAgo(47),
+    metadata: { subject: 'CS301', score: 47, maxScore: 50 },
+  },
+  {
+    id: uuidv4(),
+    studentId: 1042,
+    type: NotificationType.Result,
+    title: 'Backlog Exam Result: CS201',
+    body: 'Result for your CS201 backlog exam is now available. You have cleared the subject with Grade B+.',
+    isRead: false,
+    createdAt: hoursAgo(20),
+    updatedAt: hoursAgo(20),
+    metadata: { subject: 'CS201', grade: 'B+' },
+  },
+  {
+    id: uuidv4(),
+    studentId: 1042,
+    type: NotificationType.Result,
+    title: 'Project Evaluation Score',
+    body: 'Your final year project has been evaluated. Score: 92/100. Excellent work on the distributed caching module.',
+    isRead: true,
+    createdAt: hoursAgo(96),
+    updatedAt: hoursAgo(95),
+    metadata: { score: 92, maxScore: 100 },
+  },
+
+  // ── Event (lowest weight = 3) ──
+  {
+    id: uuidv4(),
+    studentId: 1042,
+    type: NotificationType.Event,
+    title: 'Hackathon 2026 — Registration Open',
+    body: 'The annual campus hackathon is open for registration. Teams of 2–4 students. Prize pool: ₹1,00,000.',
+    isRead: false,
+    createdAt: hoursAgo(0.5),
+    updatedAt: hoursAgo(0.5),
+    metadata: { eventDate: '2026-06-01', prizePool: 100000 },
+  },
+  {
+    id: uuidv4(),
+    studentId: 1042,
+    type: NotificationType.Event,
+    title: 'Guest Lecture: System Design at Scale',
+    body: 'Senior Engineer from Netflix will deliver a guest lecture on "System Design at Scale" on May 22nd.',
+    isRead: false,
+    createdAt: hoursAgo(8),
+    updatedAt: hoursAgo(8),
+    metadata: { eventDate: '2026-05-22', speaker: 'Netflix Senior Engineer' },
+  },
+  {
+    id: uuidv4(),
+    studentId: 1042,
+    type: NotificationType.Event,
+    title: 'Alumni Connect Session',
+    body: 'An alumni connect networking session is scheduled for May 19th. Register on the student portal.',
+    isRead: true,
+    createdAt: hoursAgo(60),
+    updatedAt: hoursAgo(59),
+    metadata: { eventDate: '2026-05-19' },
+  },
+  {
+    id: uuidv4(),
+    studentId: 1042,
+    type: NotificationType.Event,
+    title: 'Technical Symposium — Paper Submissions',
+    body: 'Submit your research papers for TechSym 2026 by May 30th. Selected papers will be published in the proceedings.',
+    isRead: false,
+    createdAt: hoursAgo(24),
+    updatedAt: hoursAgo(24),
+    metadata: { deadline: '2026-05-30' },
+  },
+  {
+    id: uuidv4(),
+    studentId: 1042,
+    type: NotificationType.Event,
+    title: 'Cultural Fest — Volunteer Registration',
+    body: 'Volunteers needed for the annual cultural fest. Register through the student committee portal.',
+    isRead: true,
+    createdAt: hoursAgo(120),
+    updatedAt: hoursAgo(119),
+    metadata: { eventDate: '2026-05-31' },
+  },
+  {
+    id: uuidv4(),
+    studentId: 1042,
+    type: NotificationType.Event,
+    title: 'Sports Day Registration',
+    body: 'Annual Sports Day registrations are open. Participate in athletics, cricket, basketball, and more.',
+    isRead: false,
+    createdAt: hoursAgo(15),
+    updatedAt: hoursAgo(15),
+    metadata: { eventDate: '2026-05-25' },
+  },
+];
